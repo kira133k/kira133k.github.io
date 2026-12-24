@@ -1,0 +1,473 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap");
+
+/* ========== 1. Settings: change colors, width, and font here ========== */
+
+:root {
+  color-scheme: only light; /* always light, even if the visitor uses dark mode */
+
+  --accent: #a3159b; /* links and badges */
+  --life-accent: #b4530a; /* links and badges in the life half */
+  --life-background: #fff7ed; /* warm background of the life half */
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --background: #ffffff;
+  --card: #ffffff;
+  --border: #e3e3e3;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  --footer-background: #1c1c1d;
+  --footer-text: #e8e8e8;
+
+  --page-width: 1200px; /* common choices: 1140px, 1200px, 1320px */
+  --text-size: 112.5%; /* 100% is 16px, 112.5% is 18px; titles and spacing scale with it */
+  --radius: 12px; /* rounded corners of cards and photos */
+  --font: "Roboto", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ========== 2. Basics ========== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--text-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.5rem;
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.9rem;
+}
+
+h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.45rem;
+}
+
+h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+strong {
+  font-weight: 700;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+main {
+  flex: 1;
+}
+
+.section {
+  padding: 1.5rem 0;
+}
+
+.section > h2,
+.life-title {
+  margin: 0 0 1rem;
+  font-size: 2.2rem;
+}
+
+.project-page {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+/* Keeps lines of text short enough to read comfortably on a wide page */
+.project-page > p,
+.project-page > ul {
+  max-width: 800px;
+}
+
+.subtitle {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+/* Mouse pointer: Mozzarella normally, Mimi while the button is held down.
+   The two numbers after each image are the click point: left and top, in pixels.
+   The other cat is listed second so it is already loaded before the first click. */
+
+html,
+a {
+  cursor: url("../images/cursor-mozzarella.png") 10 3, url("../images/cursor-mimi.png") 37 3, auto;
+  cursor:
+    image-set(url("../images/cursor-mozzarella.png") 1x, url("../images/cursor-mozzarella-2x.png") 2x) 10 3,
+    image-set(url("../images/cursor-mimi.png") 1x, url("../images/cursor-mimi-2x.png") 2x) 37 3,
+    auto;
+}
+
+html:active,
+html:active a {
+  cursor: url("../images/cursor-mimi.png") 37 3, url("../images/cursor-mozzarella.png") 10 3, auto;
+  cursor:
+    image-set(url("../images/cursor-mimi.png") 1x, url("../images/cursor-mimi-2x.png") 2x) 37 3,
+    image-set(url("../images/cursor-mozzarella.png") 1x, url("../images/cursor-mozzarella-2x.png") 2x) 10 3,
+    auto;
+}
+
+/* ========== 3. About ========== */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 24%; /* the second number is the photo width */
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.profile-photo {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 1.5rem;
+}
+
+/* ========== 4. Research, publications, and CV entries ========== */
+
+.interests {
+  columns: 2;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+/* Date on the left, details on the right */
+.entry,
+.publication {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.25rem;
+  padding: 0.9rem 0;
+}
+
+.entry + .entry,
+.publication + .publication {
+  border-top: 1px solid var(--border);
+}
+
+.entry p,
+.publication p {
+  margin: 0;
+}
+
+.entry ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.place {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--background);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Your own name in author lists */
+.me {
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ========== 5. Projects ========== */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.project-card {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  transition: transform 0.15s;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  text-decoration: none;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-card div {
+  padding: 1.25rem;
+}
+
+.project-card h3 {
+  margin: 0 0 0.6rem;
+}
+
+.project-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.project-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+  border-radius: var(--radius);
+}
+
+/* ========== 6. CV cards ========== */
+
+.card {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.card > p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========== 7. Life ========== */
+
+.life {
+  --accent: var(--life-accent);
+  padding: 2.5rem 0 2rem;
+  background: var(--life-background);
+}
+
+/* "My Life" is the title of the whole warm area; the h3 titles sit under it */
+.life-title {
+  margin-bottom: 0;
+}
+
+.life .section h3 {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.more {
+  margin: 1.75rem 0 0;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* same columns as the photos below */
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.story > div {
+  grid-column: span 2;
+}
+
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.life-grid .card {
+  margin: 0;
+}
+
+.photo {
+  margin: 0;
+}
+
+/* A large photo, centered on its own row */
+.photo-wide {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 70%;
+}
+
+.photo img,
+.placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--accent);
+  color: var(--accent);
+}
+
+.photo figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ========== 8. Footer ========== */
+
+.site-footer {
+  padding: 0.75rem 0;
+  background: var(--footer-background);
+  color: var(--footer-text);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ========== 9. Small screens ========== */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 1.25rem 0;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  .project-grid,
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .story > div {
+    grid-column: auto;
+  }
+
+  .about {
+    grid-template-columns: 1fr 35%;
+  }
+
+  .life-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  #photos .life-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .entry,
+  .publication {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --text-size: 100%;
+  }
+
+  #photos .life-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-wide {
+    width: 100%;
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column-reverse; /* photo first */
+    gap: 1.5rem;
+  }
+
+  .profile-photo {
+    width: 65%;
+    margin: 0 auto;
+  }
+
+  .interests {
+    columns: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .project-card {
+    transition: none;
+  }
+}

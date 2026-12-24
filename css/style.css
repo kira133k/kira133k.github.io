@@ -37,6 +37,7 @@ html {
 }
 
 body {
+  position: relative; /* the cats are placed relative to the page */
   margin: 0;
   min-height: 100vh;
   display: flex;
@@ -393,7 +394,61 @@ html:active a {
   text-align: center;
 }
 
-/* ========== 9. Small screens ========== */
+/* ========== 9. Cats (timing and number are in js/cats.js) ========== */
+
+.cats {
+  position: absolute; /* the cats scroll with the page */
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none; /* only the cats can be clicked, not the space between them */
+}
+
+.cat {
+  position: absolute;
+  transform-origin: bottom;
+  pointer-events: auto;
+  animation: cat-pop 0.5s ease-out;
+}
+
+.cat-leaving {
+  animation: cat-leave 0.2s ease-in forwards;
+}
+
+.cat-mozzarella {
+  height: 2.6rem;
+}
+
+.cat-mimi {
+  height: 4rem;
+}
+
+.cat-flipped {
+  scale: -1 1;
+}
+
+@keyframes cat-leave {
+  to {
+    transform: scale(0);
+  }
+}
+
+@keyframes cat-pop {
+  from {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+}
+
+@media print {
+  .cats {
+    display: none;
+  }
+}
+
+/* ========== 10. Small screens ========== */
 
 @media (max-width: 768px) {
   .section {
@@ -446,6 +501,15 @@ html:active a {
     width: 100%;
   }
 
+  /* Phones have little empty space, so the cats are smaller */
+  .cat-mozzarella {
+    height: 1.7rem;
+  }
+
+  .cat-mimi {
+    height: 2.6rem;
+  }
+
   .about {
     display: flex;
     flex-direction: column-reverse; /* photo first */
@@ -469,5 +533,9 @@ html:active a {
 
   .project-card {
     transition: none;
+  }
+
+  .cat {
+    animation: none;
   }
 }
